@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WebPortfolioTracker.Application/WebPortfolioTracker.Application.csproj" />
+    <Project Path="src/WebPortfolioTracker.Domain/WebPortfolioTracker.Domain.csproj" />
+    <Project Path="src/WebPortfolioTracker.Infrastructure/WebPortfolioTracker.Infrastructure.csproj" />
+    <Project Path="src/WebPortfolioTracker.WebApi/WebPortfolioTracker.WebApi.csproj" />
+  </Folder>
+</Solution>

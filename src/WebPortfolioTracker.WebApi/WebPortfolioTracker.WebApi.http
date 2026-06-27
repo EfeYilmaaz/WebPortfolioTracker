@@ -1,0 +1,6 @@
+@WebPortfolioTracker.WebApi_HostAddress = http://localhost:5283
+
+GET {{WebPortfolioTracker.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Portfolio Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Auth Container -->
+    <div id="auth-container" class="auth-overlay">
+        <div class="auth-card modal-content">
+            <h2>Giriş / Kayıt</h2>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="auth-email">Email</label>
+                    <input type="email" id="auth-email" required placeholder="ornek@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Şifre</label>
+                    <input type="password" id="auth-password" required placeholder="Şifreniz">
+                </div>
+                <div class="modal-actions" style="justify-content: space-between;">
+                    <button type="button" id="btn-register" class="btn-secondary">Kayıt Ol</button>
+                    <button type="button" id="btn-login" class="btn-primary">Giriş Yap</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="layout hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h2>Parqet Clone</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active">Dashboard</a>
+                <a href="#" class="menu-item">Analytics</a>
+                <a href="#" class="menu-item">Activities</a>
+                <a href="#" class="menu-item">Dividends</a>
+                <a href="#" class="menu-item">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search assets...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h1 id="portfolio-name">Portfolio Dashboard</h1>
+                    <div class="header-actions">
+                        <button id="btn-open-asset-modal" class="btn-secondary">Varlık Tanımla</button>
+                        <button id="btn-open-modal" class="btn-primary">Yeni İşlem</button>
+                    </div>
+                </div>
+                
+                <!-- Summary Panel -->
+                <section class="summary-panel">
+                    <div class="chart-container">
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                    <div class="summary-details">
+                        <div class="detail-block highlight">
+                            <span class="label">Portfolio Value</span>
+                            <span class="value" id="current-value">$0.00</span>
+                        </div>
+                        <div class="detail-grid">
+                            <div class="detail-block">
+                                <span class="label">Invested</span>
+                                <span class="value" id="total-invested">$0.00</span>
+                            </div>
+                            <div class="detail-block">
+                                <span class="label">Profit / Loss</span>
+                                <span class="value" id="profit-loss">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Assets Section -->
+                <section class="assets-section">
+                    <h2>Assets</h2>
+                    <div class="assets-header">
+                        <div class="col">Asset</div>
+                        <div class="col right">Quantity</div>
+                        <div class="col right">Avg Cost</div>
+                        <div class="col right">Price</div>
+                        <div class="col right">Total Value</div>
+                        <div class="col right">Profit/Loss</div>
+                    </div>
+                    <div id="assets-container" class="assets-list">
+                        <!-- Asset rows dynamically added -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div id="transaction-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>Yeni İşlem Ekle</h2>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="asset-select">Varlık (Asset)</label>
+                    <select id="asset-select" required>
+                        <!-- Options dynamically added -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-quantity">Miktar</label>
+                    <input type="number" id="transaction-quantity" step="any" required placeholder="Örn: 10">
+                </div>
+                <div class="form-group">
+                    <label for="transaction-price">Birim Fiyat (USD)</label>
+                    <input type="number" id="transaction-price" step="any" required placeholder="Örn: 150.50">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-modal" class="btn-secondary">İptal</button>
+                    <button type="submit" class="btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Asset Modal -->
+    <div id="asset-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>Varlık Tanımla</h2>
+            <form id="asset-form">
+                <div class="form-group">
+                    <label for="asset-symbol">Sembol</label>
+                    <input type="text" id="asset-symbol" required placeholder="Örn: AAPL">
+                </div>
+                <div class="form-group">
+                    <label for="asset-name">İsim</label>
+                    <input type="text" id="asset-name" required placeholder="Örn: Apple Inc.">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-asset-modal" class="btn-secondary">İptal</button>
+                    <button type="submit" class="btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
